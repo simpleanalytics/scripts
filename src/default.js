@@ -259,7 +259,7 @@
               (strictUtm ? "" : "?") +
               "(source|medium|content|term|campaign)" +
               (strictUtm ? "" : "|ref") +
-              "|" +
+              "|googsrc|" +
               paramsRegexList +
               ")=";
           if (ignore && !allowParams.length) return falseVar;
@@ -271,11 +271,13 @@
             (strictUtm ? "" : "?") +
             "(source|medium|content|term|campaign)" +
             (strictUtm ? "" : "|ref") +
-            ")=";
+            "|googsrc)=";
           /** endif **/
 
           // The prefix "utm_" is optional with "strictUtm" disabled
           // "ref" is only collected when "strictUtm" is disabled
+          // "googsrc" is collected like UTM codes, also with "strictUtm": Google
+          // adds it to organic clicks from its AI features, like googsrc=ai-uk
           return new RegExp(regex, "i").test(keyValue);
         })
         .join("&");

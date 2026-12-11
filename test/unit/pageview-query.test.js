@@ -127,6 +127,23 @@ describe("pageview query", function () {
     }, 10);
   });
 
+  it("sends the googsrc value like UTM codes, also with strictUtm", function () {
+    const query = (settings) => {
+      const dom = createDOM({ settings: { autoCollect: false, ...settings } });
+      dom.window.sa_pageview("/manual?googsrc=ai-uk&utm_source=news&foo=bar");
+      const url = new URL(dom.sent[0].url);
+      dom.window.close();
+      return url.searchParams.get("query");
+    };
+
+    expect(query({})).to.equal("googsrc=ai-uk&utm_source=news");
+    expect(query({ strictUtm: true })).to.equal(
+      "googsrc=ai-uk&utm_source=news"
+    );
+    expect(query({ ignoreMetrics: "utm" })).to.equal(null);
+    expect(query({ ignoreMetrics: "referrer" })).to.equal(null);
+  });
+
   it("allows parameter name collection to be ignored", function (done) {
     const dom = createDOM({
       settings: { autoCollect: false, ignoreMetrics: "querykeys" },
